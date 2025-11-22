@@ -1,0 +1,44 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Project @table {
+  creator: User!
+  name: String!
+  createdAt: Timestamp!
+  description: String
+  dueDate: Timestamp
+}
+
+type Task @table {
+  assignee: User
+  project: Project
+  title: String!
+  status: String!
+  createdAt: Timestamp!
+  description: String
+  dueDate: Timestamp
+  priority: String
+  completedAt: Timestamp
+}
+
+type Tag @table {
+  owner: User!
+  name: String!
+  createdAt: Timestamp!
+}
+
+type TaskTag @table(key: ["task", "tag"]) {
+  task: Task!
+  tag: Tag!
+}
+
+type ProjectMember @table(key: ["project", "member"]) {
+  project: Project!
+  member: User!
+  role: String!
+  createdAt: Timestamp!
+}

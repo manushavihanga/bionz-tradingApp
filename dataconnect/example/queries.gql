@@ -1,0 +1,39 @@
+mutation CreateProject($name: String!, $description: String, $dueDate: Timestamp) @auth(level: USER) {
+  project_insert(data: {
+    name: $name,
+    description: $description,
+    dueDate: $dueDate,
+    creatorId_expr: "auth.uid",
+    createdAt_expr: "request.time"
+  })
+}
+
+query ListMyProjects @auth(level: USER) {
+  projects(where: {creatorId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    description
+    dueDate
+  }
+}
+
+mutation AddTaskToProject($projectId: UUID!, $title: String!, $description: String, $dueDate: Timestamp, $priority: String, $status: String!) @auth(level: USER) {
+  task_insert(data: {
+    projectId: $projectId,
+    title: $title,
+    description: $description,
+    dueDate: $dueDate,
+    priority: $priority,
+    status: $status,
+    createdAt_expr: "request.time"
+  })
+}
+
+mutation UpdateTaskStatus($id: UUID!, $status: String!) @auth(level: USER) {
+  task_update(
+    key: {id: $id}
+    data: {
+      status: $status
+    }
+  )
+}

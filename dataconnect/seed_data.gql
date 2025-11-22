@@ -1,0 +1,82 @@
+mutation CreateSeedData @transaction @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public for seeding purposes.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      createdAt: "2024-04-26T12:00:00Z"
+    }
+  ])
+  project_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      name: "demoproject1",
+      createdAt: "2024-04-26T12:00:00Z",
+      creatorId: "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      name: "demoproject2",
+      createdAt: "2024-04-26T12:00:00Z",
+      creatorId: "550e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+  task_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      title: "demotask1",
+      status: "open",
+      createdAt: "2024-04-26T12:00:00Z",
+      projectId: "650e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      title: "demotask2",
+      status: "in progress",
+      createdAt: "2024-04-26T12:00:00Z",
+      projectId: "650e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+  tag_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440000",
+      name: "demotag1",
+      createdAt: "2024-04-26T12:00:00Z",
+      ownerId: "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440001",
+      name: "demotag2",
+      createdAt: "2024-04-26T12:00:00Z",
+      ownerId: "550e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+  taskTag_insertMany(data: [
+    {
+      taskId: "750e8400-e29b-41d4-a716-446655440000",
+      tagId: "850e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      taskId: "750e8400-e29b-41d4-a716-446655440001",
+      tagId: "850e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+  projectMember_insertMany(data: [
+    {
+      projectId: "650e8400-e29b-41d4-a716-446655440000",
+      memberId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-26T12:00:00Z",
+      role: "admin"
+    },
+    {
+      projectId: "650e8400-e29b-41d4-a716-446655440001",
+      memberId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-26T12:00:00Z",
+      role: "member"
+    }
+  ])
+}
